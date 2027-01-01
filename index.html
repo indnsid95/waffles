@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Waffles the Copycat</title>
+<meta name="claude:search" content="A talking pet cat game. Waffles, a furry 3D calico cat, repeats what you say in a funny voice and reacts to petting and pokes. Players feed, bathe, dress and put the cat to sleep in five bright rooms, dance, sing, paint, garden, bounce and mix silly potions, collect stickers, learn letters, numbers, shapes, spelling and writing, and earn coins in eight mini games. Similar to talking animal and virtual pet phone games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#3fa7a0">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Waffles"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<script>
+// Keeps the page still like an app: no pinch or double-tap zoom, no swipe-down refresh, no bounce, no long-press menu.
+{ const hard = { passive: false, capture: true }, typing = e => e.target instanceof Element && !!e.target.closest('input'), stop = e => { if (e.cancelable) e.preventDefault(); };
+  for (const n of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(n, stop, hard);
+  addEventListener('wheel', e => { if (e.ctrlKey) stop(e); }, hard); addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && '+-=0'.includes(e.key)) stop(e); }, hard);
+  let x = 0, y = 0; const canScroll = (n, dx, dy) => { for (; n && n !== document.documentElement; n = n.parentElement) { const s = getComputedStyle(n); if (Math.abs(dy) >= Math.abs(dx)) { if (/auto|scroll/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 1) return dy > 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1; } else if (/auto|scroll/.test(s.overflowX) && n.scrollWidth > n.clientWidth + 1) return true; } return false; };
+  document.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, hard);
+  document.addEventListener('touchmove', e => { const t = e.touches[0]; if (e.touches.length > 1 || (!typing(e) && !canScroll(e.target, t.clientX - x, t.clientY - y))) stop(e); }, hard);
+  document.addEventListener('contextmenu', e => { if (!typing(e)) stop(e); }); document.addEventListener('dragstart', stop); }
+</script></head><body>
+<canvas id="c" aria-label="Your cat. Stroke its head, tickle its tummy or tap its paws."></canvas>
+<header id="top"><div class="pill" id="lvl"><b id="ln">1</b><span><em id="nm">Waffles</em><i id="xp"><u></u></i></span></div><div class="pill" id="coins"><i class="coin"></i><b id="cn">0</b></div></header>
+<aside id="side"><button id="bGift" aria-label="Daily gift"></button><button id="bWear" aria-label="Wardrobe"></button><button id="bAlb" aria-label="Sticker book"></button><button id="bSet" aria-label="Settings"></button></aside>
+<div id="need" hidden></div><div id="say" role="status"></div><div id="float"></div>
+<section id="dock"></section>
+<nav id="nav" aria-label="Rooms"></nav>
+<section id="game" hidden><canvas id="gcv"></canvas><div id="ghud"><b id="gs">0</b><span id="gt"></span><span id="gl"></span><button id="gx" aria-label="Leave the game"></button></div></section>
+<section id="quiz" hidden><div id="qtop"><button id="qs" aria-label="Hear it again"></button><div id="qpips"></div><button id="qx" aria-label="Leave the lesson"></button></div><h2 id="qask"></h2><div id="qpic"></div><div id="qo"></div></section>
+<div id="wipe"></div><button id="upd" hidden>New update. Tap to get it</button>
+<section id="paint" hidden><div id="ptop"><button id="pu" aria-label="Undo"></button><button id="pc" aria-label="Clear the page"></button><b>Paint time</b><button id="px" aria-label="Leave painting"></button></div><canvas id="pcv" aria-label="Painting page"></canvas><div id="ptools"></div><button class="go" id="ph">Hang it on the wall</button></section>
+<div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><div id="shh"><h2 id="sh"></h2><button id="sx" aria-label="Close"></button></div><div id="sb"></div></div></div>
+<script src="three.min.js"></script><script src="cat.js"></script><script src="art.js"></script><script src="audio.js"></script><script src="rooms.js"></script><script src="app.js"></script><script src="games.js"></script><script src="learn.js"></script><script src="update.js"></script><script>App.boot()</script>
+</body></html>

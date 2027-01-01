@@ -1,0 +1,1 @@
+<resources><color name="sky">#3fa7a0</color><style name="Game" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/sky</item><item name="android:statusBarColor">#00000000</item><item name="android:navigationBarColor">#00000000</item></style></resources>

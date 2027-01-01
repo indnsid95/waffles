@@ -1,0 +1,12 @@
+/* Updates. On the web, the first visit stores the game on the device, so it opens fast and works offline (sw.js serves that copy).
+   A check downloads every file fresh and compares it with the stored one. The update button shows only if something really changed.
+   In the Android app, the check asks GitHub for the newest release instead. */
+{
+  const FILES = ['./', 'index.html', 'style.css', 'fonts.css', 'three.min.js', 'cat.js', 'art.js', 'audio.js', 'rooms.js', 'app.js', 'games.js', 'learn.js', 'update.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'], BOX = 'waffles', btn = document.getElementById('upd');
+  const web = !window.CatApp && !window.claude && 'serviceWorker' in navigator && 'caches' in window && isSecureContext;
+  const bytes = async r => new Uint8Array(await r.clone().arrayBuffer()), fresh = () => Promise.all(FILES.map(async f => { const r = await fetch(`${f}?u=${Date.now()}`, { cache: 'reload' }); if (!r.ok) throw Error(f); return [f, new Response(await r.blob(), { headers: { 'content-type': r.headers.get('content-type') || '' } })]; }));
+  const store = async all => { const c = await caches.open(BOX); for (const [f, r] of all) await c.put(f, r); };
+  const check = async () => { const all = await fresh(), c = await caches.open(BOX); let first = false, diff = false; for (const [f, r] of all) { const old = await c.match(f); if (!old) { first = true; continue; } const a = await bytes(old), b = await bytes(r); if (a.length != b.length || a.some((v, i) => v != b[i])) diff = true; } if (!diff) { if (first) await store(all); return; } btn.hidden = false; btn.onclick = async () => { btn.textContent = 'Updating'; btn.disabled = true; await store(all); location.reload(); }; };
+  const app = async () => { const repo = CatApp.repo(), mine = CatApp.version(); if (!repo) return; const r = await (await fetch(`https://api.github.com/repos/${repo}/releases/latest`)).json(), n = +String(r.tag_name).replace(/\D/g, ''), a = (r.assets || []).find(x => x.name.endsWith('.apk')); if (n > mine && a) { btn.hidden = false; btn.onclick = () => CatApp.open(a.browser_download_url); } };
+  if (web) { navigator.serviceWorker.register('sw.js').catch(() => { }); setTimeout(() => check().catch(() => { }), 4000); let last = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 36e5) { last = Date.now(); check().catch(() => { }); } }); } else if (window.CatApp?.repo) setTimeout(() => app().catch(() => { }), 4000);
+}
