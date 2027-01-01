@@ -1,0 +1,27 @@
+name: Build Android app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: apk
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq aapt apksigner zipalign libandroid-23-java dalvik-exchange
+      - name: Build
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          REPO: ${{ github.repository }}
+        run: VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER)) bash android/build-apk.sh
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$((1000 + GITHUB_RUN_NUMBER))
+          gh release delete "build-$N" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "build-$N" build/waffles.apk --target "$GITHUB_SHA" --latest --title "Waffles the Copycat 1.$N" --notes "Download waffles.apk on your Android phone and open it."
